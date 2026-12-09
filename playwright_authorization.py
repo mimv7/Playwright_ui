@@ -1,27 +1,35 @@
+# Необходимо написать скрипт, который откроет страницу https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/login
+# Заполнит поле "Email" значением user.name@gmail.com
+# Заполнит поле "Password" значением password
+# Нажмет на кнопку "Login"
+# Проверит наличие алерта с текстом "Wrong email or password"
+
+
 from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(headless=False) #запускаем браузер Chromium в видимом режиме (headless=False).
-    # Это означает, что мы увидим, как браузер открывается и работает.
-    page = browser.new_page() #открываем новую страницу для работы. Playwright может работать с несколькими страницами
-    page.goto("https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/login") # Переходим на нужную страницу
+    browser = playwright.chromium.launch(headless=False)
+    page = browser.new_page()
 
-    email_input = page.locator('//div[@data-testid="login-form-email-input"]//div//input')
-    email_input.fill("user.name@gmail.com") #заполняет поле текстом "user@gmail.com".
-    print('Заполним поле "Email" значением user.name@gmail.com')
+    page.goto('https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/login')
 
-    password_input = page.locator('//div[@data-testid="login-form-password-input"]//div//input')
-    password_input.fill("password")
-    print('Заполним поле "Password" значением password')
+    email_input = page.locator('//label[@id=":r0:-label"]')
+    email_input.fill('user.name@gmail.com')
+    print('Заполнил поле "Email" значением user.name@gmail.com')
 
-    login_button = page.locator('//button[@data-testid="login-page-login-button"]')
+    password_input = page.locator('//label[@id=":r1:-label"]')
+    password_input.fill('password')
+    print('Заполнил поле "Password" значением password')
+
+    login_button = page.locator('//button[@id="login-page-login-button"]')
     login_button.click()
-    print('Нажимаем на кнопку "Login"')
+    print('Нажали на кнопку "Login"')
 
-    wrong_email_or_password_alert = page.locator('//div[@data-testid="login-page-wrong-email-or-password-alert"]')
-    expect(wrong_email_or_password_alert).to_be_visible()
-    expect(wrong_email_or_password_alert).to_have_text("Wrong email or password")
-    print('Проверка прошла успешно: сообщение об ошибке отображается корректно!')
+
+    banner_wrong_email_or_password = page.locator('//div[@data-testid="login-page-wrong-email-or-password-alert"]')
+    expect(banner_wrong_email_or_password).to_be_visible()
+    print('Проверил наличие алерта')
+    expect(banner_wrong_email_or_password).to_have_text('Wrong email or password')
+    print('Проверил наличие алерта с текстом "Wrong email or password"')
 
     page.wait_for_timeout(5000)
-
