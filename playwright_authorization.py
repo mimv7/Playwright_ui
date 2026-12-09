@@ -13,20 +13,20 @@ with sync_playwright() as playwright:
 
     page.goto('https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/login')
 
-    email_input = page.locator('//label[@id=":r0:-label"]')
+    email_input = page.get_by_test_id('login-form-email-input').locator('input')
     email_input.fill('user.name@gmail.com')
     print('Заполнил поле "Email" значением user.name@gmail.com')
 
-    password_input = page.locator('//label[@id=":r1:-label"]')
+    password_input = page.get_by_test_id('login-form-password-input').locator('input')
     password_input.fill('password')
     print('Заполнил поле "Password" значением password')
 
-    login_button = page.locator('//button[@id="login-page-login-button"]')
+    login_button = page.get_by_test_id('login-page-login-button')
     login_button.click()
     print('Нажали на кнопку "Login"')
 
 
-    banner_wrong_email_or_password = page.locator('//div[@data-testid="login-page-wrong-email-or-password-alert"]')
+    banner_wrong_email_or_password = page.get_by_test_id('login-page-wrong-email-or-password-alert')
     expect(banner_wrong_email_or_password).to_be_visible()
     print('Проверил наличие алерта')
     expect(banner_wrong_email_or_password).to_have_text('Wrong email or password')
