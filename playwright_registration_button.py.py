@@ -40,7 +40,6 @@ with sync_playwright() as playwright:
     password_input.fill('password')
     print('password input')
 
-    registration_button = page.locator('//button[@id="registration-page-registration-button"]')
     registration_button.is_enabled()
     print('registration_button is anabled')
 
